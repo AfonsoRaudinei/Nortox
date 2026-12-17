@@ -269,6 +269,23 @@
   .tsi-product .p-dose{font-size:14px; color:var(--orange-dark); font-weight:700; margin:0;}
   .tsi-product .p-dose span{color:var(--text-soft); font-weight:500;}
 
+  .ext-link-card{
+    display:flex; align-items:center; gap:14px; text-decoration:none;
+    background:linear-gradient(135deg, var(--navy), var(--navy-2));
+    border-radius:var(--radius-sm); padding:16px 18px; margin-bottom:22px;
+    box-shadow:var(--shadow); transition:box-shadow .25s var(--ease), transform .25s var(--ease);
+  }
+  .ext-link-card:hover{box-shadow:var(--shadow-hover); transform:translateY(-3px);}
+  .ext-link-icon{
+    width:40px; height:40px; flex:none; border-radius:10px; background:rgba(255,255,255,.14);
+    display:flex; align-items:center; justify-content:center; color:#fff;
+  }
+  .ext-link-icon svg{width:19px; height:19px;}
+  .ext-link-text{flex:1; min-width:0;}
+  .ext-link-label{font-size:14.5px; font-weight:700; color:#fff; margin:0 0 2px;}
+  .ext-link-url{font-size:12.5px; color:rgba(255,255,255,.65); margin:0;}
+  .ext-link-arrow{width:18px; height:18px; flex:none; color:rgba(255,255,255,.75);}
+
   /* ---------- lightbox ---------- */
   .lightbox{
     position:fixed; inset:0; background:rgba(10,14,24,.92); z-index:100;
@@ -443,7 +460,8 @@ const HYBRIDS = [
   {
     slug:'portfolio', kind:'portfolio', badge:'Manejo completo', title:'Portfólio & Manejo', sub:'Inseticidas · Fungicidas · Herbicidas',
     desc:'Linha do tempo de manejo fenológico, doenças e pragas do sorgo.',
-    slides:10
+    slides:10,
+    link:{url:'https://www.nortox.com.br/nossosorgo', label:'Ver "Nosso Sorgo" no site da Nortox'}
   },
   {
     slug:'tsi', kind:'tsi', badge:'Manejo de sementes', title:'Tratamento de Sementes (T.S.I.)', sub:'Proteção desde o estabelecimento da cultura',
@@ -530,6 +548,18 @@ function renderDetail(h){
   }
 
   let imgs = '';
+  if(h.link){
+    imgs += `<a class="ext-link-card" href="${h.link.url}" target="_blank" rel="noopener">
+      <div class="ext-link-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></svg>
+      </div>
+      <div class="ext-link-text">
+        <p class="ext-link-label">${h.link.label}</p>
+        <p class="ext-link-url">nortox.com.br</p>
+      </div>
+      <svg class="ext-link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+    </a>`;
+  }
   if(h.kind==='tsi'){
     imgs += `<div class="tsi-banner"><img src="img/tsi/estagios.webp" alt="Estágios fenológicos — tratamento de sementes" loading="lazy"></div>`;
     imgs += `<div class="tsi-products">` + h.products.map(p => `
