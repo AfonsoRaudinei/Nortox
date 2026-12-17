@@ -126,11 +126,11 @@
     position:absolute; top:-74px; transform:translateX(-50%); text-align:center;
   }
   .cycle-label img{
-    width:62px; height:62px; object-fit:contain; display:block;
-    background:#fff; border-radius:12px; box-shadow:var(--shadow); padding:4px;
+    width:68px; height:68px; object-fit:contain; display:block;
+    filter:drop-shadow(0 2px 4px rgba(22,36,63,.28));
     -webkit-user-drag:none; user-select:none;
   }
-  .cycle-label.is-orange img{box-shadow:0 0 0 2px var(--orange), var(--shadow);}
+  .cycle-label.is-orange img{filter:drop-shadow(0 0 0 2px var(--orange)) drop-shadow(0 2px 4px rgba(22,36,63,.28));}
   .cycle-label::after{
     content:''; position:absolute; left:50%; top:100%; width:1px; height:16px;
     background:#c7cbd4; transform:translateX(-50%);
