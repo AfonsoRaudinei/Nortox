@@ -105,7 +105,7 @@
   .cycle-sub2 b{color:var(--orange);}
 
   .cycle-timeline-wrap{overflow-x:auto; margin:0 -4px 10px; padding:6px 4px 28px; -webkit-overflow-scrolling:touch;}
-  .cycle-timeline{position:relative; min-width:760px; padding:46px 55px 0;}
+  .cycle-timeline{position:relative; min-width:800px; padding:84px 45px 0;}
   .cycle-track{
     position:relative; height:10px; border-radius:100px;
     background:linear-gradient(90deg,#E8B23B 0%, #C7A23F 14%, #8E8F4A 32%, #5C6B45 55%, #33462F 78%, #1C2E22 100%);
@@ -118,11 +118,13 @@
   .cycle-node.is-gold{background:#E8B23B; border-color:#C7912A;}
   .cycle-node.is-orange{background:var(--orange); border-color:var(--orange-dark);}
   .cycle-label{
-    position:absolute; top:-40px; transform:translateX(-50%); text-align:center; white-space:nowrap;
-    font-size:13px; font-weight:800; color:var(--navy); letter-spacing:-.01em;
+    position:absolute; top:-74px; transform:translateX(-50%); text-align:center;
   }
-  .cycle-label small{display:block; font-weight:700; color:var(--orange); font-size:11px;}
-  .cycle-label.is-orange{color:var(--orange);}
+  .cycle-label img{
+    width:62px; height:62px; object-fit:contain; display:block;
+    background:#fff; border-radius:12px; box-shadow:var(--shadow); padding:4px;
+  }
+  .cycle-label.is-orange img{box-shadow:0 0 0 2px var(--orange), var(--shadow);}
   .cycle-label::after{
     content:''; position:absolute; left:50%; top:100%; width:1px; height:16px;
     background:#c7cbd4; transform:translateX(-50%);
@@ -319,13 +321,13 @@
     <div class="cycle-timeline-wrap">
       <div class="cycle-timeline">
         <div class="cycle-track">
-          <div class="cycle-label" style="left:9.9%">NTXS500<small>AT</small></div>
-          <div class="cycle-label" style="left:23.8%">NTXS550<small>AT</small></div>
-          <div class="cycle-label" style="left:40.1%">NTXS400</div>
-          <div class="cycle-label is-orange" style="left:51.1%">NTXSI600</div>
-          <div class="cycle-label" style="left:57.5%">NTXS100</div>
-          <div class="cycle-label" style="left:75.0%">NTXS300</div>
-          <div class="cycle-label" style="left:90.0%">NTXS202</div>
+          <div class="cycle-label" style="left:9.9%"><img src="img/cards/ntxs500at.webp" alt="NTXS500 AT"></div>
+          <div class="cycle-label" style="left:23.8%"><img src="img/cards/ntxs550at.webp" alt="NTXS550 AT"></div>
+          <div class="cycle-label" style="left:40.1%"><img src="img/cards/ntxs400.webp" alt="NTXS400"></div>
+          <div class="cycle-label is-orange" style="left:51.1%"><img src="img/cards/ntxsi600.webp" alt="NTXSI600"></div>
+          <div class="cycle-label" style="left:57.5%"><img src="img/cards/ntxs100.webp" alt="NTXS100"></div>
+          <div class="cycle-label" style="left:75.0%"><img src="img/cards/ntxs300.webp" alt="NTXS300"></div>
+          <div class="cycle-label" style="left:90.0%"><img src="img/cards/ntxs202.webp" alt="NTXS202"></div>
           <div class="cycle-node is-gold" style="left:9.9%"></div>
           <div class="cycle-node is-gold" style="left:23.8%"></div>
           <div class="cycle-node" style="left:40.1%"></div>
