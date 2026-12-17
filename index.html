@@ -104,7 +104,12 @@
   .cycle-sub2{font-size:15px; margin:0 0 4px;}
   .cycle-sub2 b{color:var(--orange);}
 
-  .cycle-timeline-wrap{overflow-x:auto; margin:0 -4px 10px; padding:6px 4px 28px; -webkit-overflow-scrolling:touch;}
+  .cycle-timeline-wrap{
+    overflow-x:auto; margin:0 -4px 10px; padding:6px 4px 28px; -webkit-overflow-scrolling:touch;
+    cursor:grab; scrollbar-width:thin; user-select:none;
+  }
+  .cycle-timeline-wrap.is-dragging{cursor:grabbing; scroll-snap-type:none;}
+  .cycle-timeline-wrap.is-dragging .cycle-label img{pointer-events:none;}
   .cycle-timeline{position:relative; min-width:800px; padding:84px 45px 0;}
   .cycle-track{
     position:relative; height:10px; border-radius:100px;
@@ -123,6 +128,7 @@
   .cycle-label img{
     width:62px; height:62px; object-fit:contain; display:block;
     background:#fff; border-radius:12px; box-shadow:var(--shadow); padding:4px;
+    -webkit-user-drag:none; user-select:none;
   }
   .cycle-label.is-orange img{box-shadow:0 0 0 2px var(--orange), var(--shadow);}
   .cycle-label::after{
@@ -354,7 +360,10 @@
 
   <section class="grid" id="homeGrid"></section>
 
-  <footer>Nortox · Portfólio Sorgo · material de uso comercial interno</footer>
+  <footer>
+    <img src="img/misc/selo-nortox.webp" alt="Pode confiar. É da Nortox." style="width:96px; height:auto; display:block; margin:0 auto 14px;">
+    Nortox · Portfólio Sorgo · material de uso comercial interno
+  </footer>
 </main>
 
 <!-- DETAIL -->
@@ -583,6 +592,28 @@ grid.addEventListener('click', (e)=>{
 document.getElementById('backBtn').addEventListener('click', ()=> history.back());
 window.addEventListener('hashchange', route);
 window.addEventListener('DOMContentLoaded', route);
+
+/* drag-to-scroll (mouse) for the hybrid timeline, like a carousel */
+(function(){
+  const wrap = document.querySelector('.cycle-timeline-wrap');
+  if(!wrap) return;
+  let isDown=false, startX=0, startScroll=0;
+  wrap.addEventListener('pointerdown', (e)=>{
+    if(e.pointerType==='touch') return; // let native touch scrolling handle swipes
+    isDown=true;
+    startX=e.clientX; startScroll=wrap.scrollLeft;
+    wrap.classList.add('is-dragging');
+    wrap.setPointerCapture(e.pointerId);
+  });
+  wrap.addEventListener('pointermove', (e)=>{
+    if(!isDown) return;
+    wrap.scrollLeft = startScroll - (e.clientX - startX);
+  });
+  const stop = ()=>{ isDown=false; wrap.classList.remove('is-dragging'); };
+  wrap.addEventListener('pointerup', stop);
+  wrap.addEventListener('pointerleave', stop);
+  wrap.querySelectorAll('img').forEach(img=> img.addEventListener('dragstart', e=>e.preventDefault()));
+})();
 
 document.getElementById('lightboxClose').addEventListener('click', ()=> lightbox.classList.remove('open'));
 lightbox.addEventListener('click', (e)=>{ if(e.target===lightbox) lightbox.classList.remove('open'); });
