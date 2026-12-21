@@ -257,17 +257,90 @@
     overflow:hidden; margin-bottom:22px;
   }
   .tsi-banner img{width:100%; height:auto; display:block; cursor:zoom-in;}
+  .tsi-h2{font-size:18px; font-weight:800; color:var(--navy); margin:30px 0 16px;}
   .tsi-products{
-    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px;
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px;
   }
   .tsi-product{
     background:var(--card-bg); border-radius:var(--radius-sm); box-shadow:var(--shadow);
-    padding:18px 20px; transition:box-shadow .25s var(--ease), transform .25s var(--ease);
+    padding:18px 20px 20px; transition:box-shadow .25s var(--ease), transform .25s var(--ease);
+    border-top:3px solid var(--orange);
   }
+  .tsi-product--blue{border-top-color:#2d8fd6;}
   .tsi-product:hover{box-shadow:var(--shadow-hover); transform:translateY(-3px);}
-  .tsi-product .p-name{font-size:15.5px; font-weight:800; color:var(--navy); margin:0 0 6px;}
-  .tsi-product .p-dose{font-size:14px; color:var(--orange-dark); font-weight:700; margin:0;}
-  .tsi-product .p-dose span{color:var(--text-soft); font-weight:500;}
+  .tsi-product-top{display:flex; align-items:center; gap:10px; margin-bottom:10px;}
+  .tsi-product-logo{height:30px; width:auto; max-width:60%; object-fit:contain; display:block;}
+  .tsi-product-photo{
+    width:46px; height:46px; border-radius:10px; object-fit:cover; margin-left:auto;
+    box-shadow:var(--shadow);
+  }
+  .tsi-product-fn{
+    display:inline-block; font-size:11.5px; font-weight:700; color:var(--orange-dark);
+    background:var(--orange-soft); padding:3px 9px; border-radius:999px; margin-bottom:10px;
+  }
+  .tsi-product--blue .tsi-product-fn{color:#2d8fd6; background:#e7f3fb;}
+  .tsi-product .p-dose{font-size:15px; color:var(--orange-dark); font-weight:800; margin:0 0 8px;}
+  .tsi-product--blue .p-dose{color:#2d8fd6;}
+  .tsi-product .p-dose span{color:var(--text-soft); font-weight:500; font-size:12.5px;}
+  .tsi-product-about{font-size:13px; color:var(--text-soft); line-height:1.5; margin:0 0 12px;}
+  .tsi-product-controls{list-style:none; margin:0 0 12px; padding:0; display:flex; flex-direction:column; gap:7px;}
+  .tsi-product-controls li{
+    font-size:12.5px; color:var(--navy); line-height:1.45; padding-left:16px; position:relative;
+  }
+  .tsi-product-controls li::before{
+    content:'✓'; position:absolute; left:0; top:0; color:var(--orange); font-weight:800; font-size:11px;
+  }
+  .tsi-product--blue .tsi-product-controls li::before{color:#2d8fd6;}
+  .tsi-product-note{
+    font-size:12px; color:var(--navy); background:var(--navy-soft); border-radius:10px;
+    padding:9px 12px; margin:0; font-weight:600; line-height:1.4;
+  }
+
+  .tsi-matrix-wrap{overflow-x:auto; background:var(--card-bg); border-radius:var(--radius-sm); box-shadow:var(--shadow); padding:4px;}
+  .tsi-matrix{width:100%; border-collapse:collapse; min-width:520px;}
+  .tsi-matrix th, .tsi-matrix td{padding:12px 14px; text-align:center; font-size:13px;}
+  .tsi-matrix thead th{
+    background:var(--navy); color:#fff; font-weight:700; text-transform:lowercase;
+  }
+  .tsi-matrix thead th:first-child{text-align:left; border-top-left-radius:10px;}
+  .tsi-matrix thead th:last-child{border-top-right-radius:10px;}
+  .tsi-matrix tbody td:first-child{text-align:left; font-weight:700; color:var(--navy);}
+  .tsi-matrix tbody tr:nth-child(odd){background:var(--bg-soft, #f4f6fa);}
+  .tsi-matrix .mk{font-weight:800;}
+  .tsi-matrix .mk.full{color:var(--orange);}
+  .tsi-matrix .mk.half{color:var(--text-soft);}
+  .tsi-matrix-legend{font-size:12.5px; color:var(--text-soft); margin:10px 2px 0;}
+
+  .tsi-escapa{
+    display:grid; grid-template-columns:1.4fr 1fr; gap:20px; align-items:stretch;
+    background:var(--card-bg); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden;
+  }
+  .tsi-escapa-text{padding:22px 24px;}
+  .tsi-escapa-text p{font-size:13.5px; color:var(--text-soft); margin:0 0 14px;}
+  .tsi-escapa-text ul{list-style:none; margin:0 0 14px; padding:0; display:flex; flex-direction:column; gap:9px;}
+  .tsi-escapa-text li{font-size:13px; color:var(--navy); padding-left:14px; position:relative;}
+  .tsi-escapa-text li::before{content:'•'; position:absolute; left:0; color:var(--orange); font-weight:800;}
+  .tsi-escapa-note{font-size:12.5px; font-weight:700; color:var(--navy); background:var(--orange-soft); border-radius:10px; padding:9px 12px; margin:0 !important;}
+  .tsi-escapa-photo{min-height:180px;}
+  .tsi-escapa-photo img{width:100%; height:100%; object-fit:cover; display:block;}
+  @media (max-width:640px){ .tsi-escapa{grid-template-columns:1fr;} .tsi-escapa-photo{min-height:200px;} }
+
+  .tsi-checklist{
+    background:linear-gradient(135deg, var(--navy), var(--navy-2)); border-radius:var(--radius);
+    padding:26px 24px; color:#fff; box-shadow:var(--shadow);
+  }
+  .tsi-checklist .tsi-h2{color:#fff; margin-top:0;}
+  .tsi-checklist-lead{font-size:13.5px; color:rgba(255,255,255,.75); margin:0 0 18px; max-width:620px;}
+  .tsi-checklist-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px;}
+  .tsi-check-item{
+    background:rgba(255,255,255,.08); border-radius:var(--radius-sm); padding:16px;
+  }
+  .tsi-check-dot{
+    display:flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%;
+    background:var(--orange); color:#fff; font-weight:800; font-size:13px; margin-bottom:10px;
+  }
+  .tsi-check-item .t{font-size:14px; font-weight:800; margin:0 0 4px;}
+  .tsi-check-item .d{font-size:12.5px; color:rgba(255,255,255,.7); margin:0; line-height:1.4;}
 
   .ext-link-card{
     display:flex; align-items:center; gap:14px; text-decoration:none;
@@ -465,13 +538,52 @@ const HYBRIDS = [
   },
   {
     slug:'tsi', kind:'tsi', badge:'Manejo de sementes', title:'Tratamento de Sementes (T.S.I.)', sub:'Proteção desde o estabelecimento da cultura',
-    desc:'Proteção desde o estabelecimento da cultura, da dessecação ao estádio reprodutivo.',
+    desc:'O T.S.I. cobre a janela mais frágil da cultura: da germinação ao arranque inicial, quando perder plantas é perder estande. TS bem feito não dispensa manejo depois — ele compra arranque, uniformidade e tempo.',
     products:[
-      {name:'Maxim Advanced', dose:'0,100 L', base:'100 kg de sementes'},
-      {name:'Adage 350 FS', dose:'0,300 L', base:'100 kg de sementes'},
-      {name:'Clorantraniliprole', dose:'0,550 L', base:'100 kg de sementes'},
-      {name:'Fluxofenim', dose:'0,040 L', base:'100 kg de sementes'},
-    ]
+      {name:'Maxim Advanced', dose:'0,100 L', base:'100 kg de sementes', fn:'Fungicida de estabelecimento', color:'orange',
+        logo:'img/tsi/logo_maxim.webp', photo:'img/tsi/photo_fungicida.webp',
+        about:'Protege semente e plântula contra doenças de estabelecimento — não controla pulgão, lagarta nem percevejo.',
+        controls:['Pythium — tombamento e podridão de semente','Rhizoctonia — lesão no colo e falha de estande','Fusarium — podridão de raiz e plântula','Aspergillus / Penicillium — fungos de semente e solo']},
+      {name:'Adage 350 FS', dose:'0,300 L', base:'100 kg de sementes', fn:'Inseticida — tiametoxam', color:'blue',
+        logo:'img/tsi/logo_adage.webp', photo:'img/tsi/photo_sugadores.webp',
+        about:'Neonicotinoide sistêmico: a planta absorve e protege o arranque por dentro.',
+        controls:['Pulgão do sorgo — Melanaphis sacchari, alvo número um','Cigarrinha e mosca-do-sorgo no início da cultura','Percevejo barriga-verde inicial, na base da planta','Corós e cupins — apoio no estabelecimento'],
+        note:'Pulgão tardio escapa do TS: monitorar de V6 à floração.'},
+      {name:'Clorantraniliprole', dose:'0,550 L', base:'100 kg de sementes', fn:'Inseticida — diamida (lagartas)', color:'orange',
+        logo:'img/tsi/logo_clorantraniliprole.webp', photo:'img/tsi/photo_lagartas.webp',
+        about:'Atua por ingestão e contato, travando a alimentação da lagarta logo no início.',
+        controls:['Lagarta-do-cartucho — Spodoptera frugiperda, o alvo principal no arranque','Lagarta-rosca — corte de plântulas na emergência','Broca inicial — apoio nas primeiras infestações do colmo','Helicoverpa inicial — proteção precoce; monitorar na panícula']},
+      {name:'Fluxofenim', dose:'0,040 L', base:'100 kg de sementes', fn:'Protetor (safener)', color:'blue',
+        logo:'img/tsi/logo_fluxofenim.webp',
+        about:'É protetor (safener), não controla praga nem doença: estimula a planta a tolerar o herbicida pré-emergente.',
+        controls:['S-metolachlor pré — herbicida pré-emergente atua no solo contra as plantas daninhas','Fluxofenim ativa a GST — estimula a enzima glutationa S-transferase na plântula de sorgo','Detox e arranque — a planta metaboliza o herbicida mais rápido e emerge sem travar'],
+        note:'Sem safener, o risco é fitotoxicidade no estabelecimento — com ele, ganha-se janela de pré com segurança.'},
+    ],
+    matrix:{
+      cols:['fungicida','tiametoxam','diamida','safener'],
+      rows:[
+        {label:'Fungos de solo e tombamento', marks:[2,0,0,0]},
+        {label:'Pulgão, cigarrinha e sugadores', marks:[0,2,0,0]},
+        {label:'Lagarta-do-cartucho e lagartas', marks:[0,0,2,0]},
+        {label:'Corós, cupim e barriga-verde inicial', marks:[0,1,1,0]},
+        {label:'Seletividade ao S-metolachlor', marks:[0,0,0,2]},
+      ]
+    },
+    escapa:{
+      photo:'img/tsi/photo_escapa.webp',
+      lead:'O tratamento protege o arranque. Depois, quem manda é o monitoramento.',
+      items:['Pulgão tardio — reinfestação após o residual','Mosca da panícula — na floração','Percevejos da panícula — grão leitoso','Lagarta da panícula — dano direto no grão','Ácaro — tempo seco e quente'],
+      note:'TS não substitui monitoramento de V6 à floração.'
+    },
+    checklist:{
+      title:'Estande uniforme é teto produtivo',
+      lead:'O T.S.I. protege o arranque — o manejo e o monitoramento sustentam o resultado até a panícula.',
+      items:[
+        {t:'Conferir a bula', d:'Rótulo, registro e recomendação para sorgo no Brasil.'},
+        {t:'Respeitar a dose', d:'Calibração por 100 kg de sementes, sem subdose.'},
+        {t:'Compatibilidade', d:'Ordem de mistura, cobertura e secagem da semente.'},
+      ]
+    }
   },
 ];
 
@@ -562,11 +674,51 @@ function renderDetail(h){
   }
   if(h.kind==='tsi'){
     imgs += `<div class="tsi-banner"><img src="img/tsi/estagios.webp" alt="Estágios fenológicos — tratamento de sementes" loading="lazy"></div>`;
+
+    imgs += `<h3 class="tsi-h2">Os 4 pilares do T.S.I.</h3>`;
     imgs += `<div class="tsi-products">` + h.products.map(p => `
-      <div class="tsi-product">
-        <p class="p-name">${p.name}</p>
+      <div class="tsi-product tsi-product--${p.color}">
+        <div class="tsi-product-top">
+          <img class="tsi-product-logo" src="${p.logo}" alt="${p.name}" loading="lazy">
+          ${p.photo ? `<img class="tsi-product-photo" src="${p.photo}" alt="${p.name} — alvo" loading="lazy">` : ''}
+        </div>
+        <span class="tsi-product-fn">${p.fn}</span>
         <p class="p-dose">${p.dose} <span>/ ${p.base}</span></p>
+        <p class="tsi-product-about">${p.about}</p>
+        <ul class="tsi-product-controls">${p.controls.map(c=>`<li>${c}</li>`).join('')}</ul>
+        ${p.note ? `<p class="tsi-product-note">${p.note}</p>` : ''}
       </div>`).join('') + `</div>`;
+
+    if(h.matrix){
+      imgs += `<h3 class="tsi-h2">Cada ativo no seu alvo</h3>`;
+      imgs += `<div class="tsi-matrix-wrap"><table class="tsi-matrix">
+        <thead><tr><th>Alvo no sorgo</th>${h.matrix.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead>
+        <tbody>${h.matrix.rows.map(r=>`<tr><td>${r.label}</td>${r.marks.map(m=>`<td>${m===2?'<span class="mk full">✓</span>':(m===1?'<span class="mk half">◐</span>':'')}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table></div>`;
+      imgs += `<p class="tsi-matrix-legend"><span class="mk half">◐</span> = apoio. Nenhum deles, sozinho, cobre tudo — é o conjunto que fecha o estabelecimento.</p>`;
+    }
+
+    if(h.escapa){
+      imgs += `<div class="tsi-escapa">
+        <div class="tsi-escapa-text">
+          <h3 class="tsi-h2">O que escapa do T.S.I.</h3>
+          <p>${h.escapa.lead}</p>
+          <ul>${h.escapa.items.map(i=>`<li>${i}</li>`).join('')}</ul>
+          <p class="tsi-escapa-note">${h.escapa.note}</p>
+        </div>
+        <div class="tsi-escapa-photo"><img src="${h.escapa.photo}" alt="Pragas da panícula do sorgo" loading="lazy"></div>
+      </div>`;
+    }
+
+    if(h.checklist){
+      imgs += `<div class="tsi-checklist">
+        <h3 class="tsi-h2">${h.checklist.title}</h3>
+        <p class="tsi-checklist-lead">${h.checklist.lead}</p>
+        <div class="tsi-checklist-grid">${h.checklist.items.map(it=>`
+          <div class="tsi-check-item"><span class="tsi-check-dot">✓</span><p class="t">${it.t}</p><p class="d">${it.d}</p></div>`).join('')}
+        </div>
+      </div>`;
+    }
   } else {
     for(let i=1;i<=h.slides;i++){
       const n = String(i).padStart(2,'0');
