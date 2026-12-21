@@ -1,0 +1,17 @@
+{
+  "name": "Sorgo Nortox · Posicionamento de Híbridos",
+  "short_name": "Sorgo Nortox",
+  "description": "Posicionamento dos híbridos de sorgo Nortox, portfólio, manejo e tratamento de sementes.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F4F5F7",
+  "theme_color": "#16243F",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "img/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

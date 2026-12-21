@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Sorgo Nortox · Posicionamento de Híbridos</title>
+<meta name="description" content="Posicionamento dos híbridos de sorgo Nortox, portfólio, manejo e tratamento de sementes.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#16243F">
+<link rel="icon" type="image/png" href="img/icons/favicon.png">
+<link rel="apple-touch-icon" href="img/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sorgo Nortox">
 <style>
   :root{
     --orange:#EF5413;
@@ -110,7 +118,7 @@
   }
   .cycle-timeline-wrap.is-dragging{cursor:grabbing; scroll-snap-type:none;}
   .cycle-timeline-wrap.is-dragging .cycle-label img{pointer-events:none;}
-  .cycle-timeline{position:relative; min-width:800px; padding:84px 45px 0;}
+  .cycle-timeline{position:relative; min-width:800px; padding:140px 45px 0;}
   .cycle-track{
     position:relative; height:10px; border-radius:100px;
     background:linear-gradient(90deg,#E8B23B 0%, #C7A23F 14%, #8E8F4A 32%, #5C6B45 55%, #33462F 78%, #1C2E22 100%);
@@ -131,6 +139,8 @@
     -webkit-user-drag:none; user-select:none;
   }
   .cycle-label.is-orange img{filter:drop-shadow(0 0 0 2px var(--orange)) drop-shadow(0 2px 4px rgba(22,36,63,.28));}
+  .cycle-label.is-high{top:-122px;}
+  .cycle-label.is-high::after{height:64px;}
   .cycle-label::after{
     content:''; position:absolute; left:50%; top:100%; width:1px; height:16px;
     background:#c7cbd4; transform:translateX(-50%);
@@ -421,7 +431,7 @@
           <div class="cycle-label" style="left:23.8%"><img src="img/cards-mini/ntxs550at.webp" alt="NTXS550 AT"></div>
           <div class="cycle-label" style="left:40.1%"><img src="img/cards-mini/ntxs400.webp" alt="NTXS400"></div>
           <div class="cycle-label is-orange" style="left:51.1%"><img src="img/cards-mini/ntxsi600.webp" alt="NTXSI600"></div>
-          <div class="cycle-label" style="left:57.5%"><img src="img/cards-mini/ntxs100.webp" alt="NTXS100"></div>
+          <div class="cycle-label is-high" style="left:57.5%"><img src="img/cards-mini/ntxs100.webp" alt="NTXS100"></div>
           <div class="cycle-label" style="left:75.0%"><img src="img/cards-mini/ntxs300.webp" alt="NTXS300"></div>
           <div class="cycle-label" style="left:90.0%"><img src="img/cards-mini/ntxs202.webp" alt="NTXS202"></div>
           <div class="cycle-node is-gold" style="left:9.9%"></div>
@@ -802,6 +812,12 @@ lightbox.addEventListener('click', (e)=>{ if(e.target===lightbox) lightbox.class
 document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') lightbox.classList.remove('open'); });
 
 route();
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  });
+}
 </script>
 </body>
 </html>
